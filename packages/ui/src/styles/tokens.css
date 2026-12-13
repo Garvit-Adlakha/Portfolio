@@ -1,0 +1,109 @@
+:root {
+  color-scheme: dark;
+  --background: 240 10% 3.9%;
+  --foreground: 0 0% 98%;
+  --card: 240 6% 7.5%;
+  --card-foreground: 0 0% 98%;
+  --popover: 240 6% 8%;
+  --popover-foreground: 0 0% 98%;
+  --primary: 158 64% 52%;
+  --primary-foreground: 158 80% 7%;
+  --secondary: 240 4% 14%;
+  --secondary-foreground: 0 0% 96%;
+  --muted: 240 4% 14%;
+  --muted-foreground: 240 5% 65%;
+  --accent: 240 5% 17%;
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 68% 55%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 240 4% 16%;
+  --input: 240 4% 18%;
+  --ring: 158 64% 52%;
+  --radius: 0.75rem;
+
+  accent-color: hsl(var(--primary));
+  --scrollbar-thumb: rgba(113, 113, 122, 0.55);
+  --scrollbar-track: transparent;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+}
+
+@keyframes mf-border-beam {
+  to {
+    offset-distance: 100%;
+  }
+}
+
+@keyframes mf-shimmer-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+@keyframes mf-gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes mf-blur-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.mf-animate-border-beam {
+  offset-path: rect(0 auto auto 0 round var(--beam-radius, 16px));
+}
+
+.mf-animate-blur-fade {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mf-animate-border-beam {
+    animation: mf-border-beam var(--beam-duration, 10s) linear infinite;
+    animation-delay: var(--beam-delay, 0s);
+  }
+
+  .mf-animate-shimmer-slide {
+    animation: mf-shimmer-slide 2.8s ease-in-out infinite;
+  }
+
+  .mf-animate-gradient-shift {
+    background-size: 200% auto;
+    animation: mf-gradient-shift 6s ease infinite;
+  }
+
+  .mf-animate-blur-fade {
+    animation: mf-blur-fade-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--blur-delay, 0ms);
+  }
+}

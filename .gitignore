@@ -117,3 +117,8 @@ out
 DEPLOYMENT.md
 scripts/optimize-images.js
 IMAGE_OPTIMIZATION.md
+
+# Module Federation cache
+.mf/
+__mf__temp/
+.vercel
